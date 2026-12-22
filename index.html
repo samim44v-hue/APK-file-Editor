@@ -1,1 +1,677 @@
-# Upload-APK-file
+
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#071d19">
+<meta name="description" content="GX.Sammim Prayer Time - নামাজ, সেহরি, ইফতার ও কিবলার সময়সূচি">
+<title>GX.Sammim | Prayer Time</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Bengali:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --bg:#071d19;
+  --bg2:#0b2822;
+  --card:#10352c;
+  --card2:#143e33;
+  --gold:#e6c477;
+  --gold2:#f5dfa1;
+  --green:#31b68a;
+  --text:#f5f3e9;
+  --muted:#a8bdb3;
+  --border:rgba(230,196,119,.19);
+  --danger:#ff9a8e;
+  --shadow:0 12px 35px rgba(0,0,0,.22);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  color:var(--text);
+  font-family:'Noto Serif Bengali',serif;
+  background:
+    radial-gradient(ellipse at 10% 0%,rgba(38,139,102,.19),transparent 40%),
+    radial-gradient(ellipse at 95% 20%,rgba(197,158,77,.10),transparent 35%),
+    linear-gradient(150deg,var(--bg),#0b2822 55%,#071a17);
+  min-height:100vh;
+}
+button,select{font:inherit}
+button{cursor:pointer}
+.container{width:min(100% - 28px,920px);margin:auto}
+header{
+  padding:22px 0 16px;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+}
+.brand{display:flex;align-items:center;gap:11px}
+.brand-icon{
+  width:46px;height:46px;border-radius:15px;
+  display:grid;place-items:center;
+  color:#17251d;font-size:25px;
+  background:linear-gradient(135deg,var(--gold2),#b88d3d);
+  box-shadow:0 5px 20px #c69b4930;
+}
+.brand h1{font-size:18px;margin:0;color:var(--gold2);font-weight:800}
+.brand small{display:block;font-size:10px;color:var(--muted);letter-spacing:1.3px}
+.live-pill{
+  font-size:11px;padding:7px 12px;border-radius:30px;
+  color:#8ee2bd;background:#164535;border:1px solid #2b7558;
+}
+.hero{
+  text-align:center;padding:25px 17px 22px;
+  border:1px solid var(--border);border-radius:25px;
+  background:linear-gradient(140deg,rgba(25,77,61,.95),rgba(10,39,32,.96));
+  box-shadow:var(--shadow);position:relative;overflow:hidden;
+}
+.hero:before{
+  content:"";position:absolute;width:190px;height:190px;border-radius:50%;
+  border:1px solid #e6c47718;top:-115px;right:-50px;
+  box-shadow:0 0 0 20px #e6c47708,0 0 0 40px #e6c47705;
+}
+.hero-label{color:var(--gold);font-size:12px}
+.clock{
+  font-family:Arial,sans-serif;font-size:clamp(35px,9vw,56px);
+  font-weight:700;letter-spacing:2px;margin:8px 0;color:var(--gold2);
+  font-variant-numeric:tabular-nums;
+}
+.date-line{font-size:13px;color:#d1dfd6;line-height:2}
+.hijri-line{font-size:12px;color:var(--gold);margin-top:3px}
+.city-row{
+  margin:18px auto 0;display:flex;justify-content:center;align-items:center;
+  gap:9px;flex-wrap:wrap;
+}
+.city-row label{font-size:12px;color:var(--muted)}
+select{
+  color:var(--text);background:#0b2c24;border:1px solid var(--border);
+  border-radius:12px;padding:10px 35px 10px 12px;outline:none;
+}
+select:focus{border-color:var(--gold)}
+.section-title{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:10px;margin:24px 2px 12px;
+}
+.section-title h2{font-size:16px;margin:0;color:var(--gold2)}
+.section-title small{font-size:10px;color:var(--muted)}
+.countdown-card{
+  padding:17px;border-radius:19px;
+  border:1px solid #d9b86645;
+  background:linear-gradient(120deg,#174b39,#17382f 70%,#263a2b);
+  box-shadow:var(--shadow);
+}
+.countdown-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.countdown-top span:first-child{color:var(--gold2);font-size:13px}
+.countdown-top span:last-child{font-size:11px;color:var(--muted)}
+.countdown{
+  text-align:center;font-family:Arial,sans-serif;
+  font-size:clamp(30px,8vw,43px);font-weight:700;
+  letter-spacing:2px;color:#f6dfa0;margin:12px 0 5px;
+  font-variant-numeric:tabular-nums;
+}
+.countdown-sub{text-align:center;font-size:11px;color:#c4d7cb}
+.prayer-grid{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;
+}
+.prayer-card{
+  position:relative;padding:14px 13px;border-radius:17px;
+  border:1px solid var(--border);
+  background:linear-gradient(145deg,rgba(20,62,51,.96),rgba(12,43,35,.96));
+  transition:.2s;min-width:0;
+}
+.prayer-card.active{
+  border-color:var(--gold);background:linear-gradient(140deg,#245640,#173d30);
+  box-shadow:0 0 0 1px #e6c47722,0 8px 24px #0002;
+}
+.prayer-card.active:after{
+  content:"পরবর্তী";position:absolute;top:9px;right:9px;
+  font-size:9px;color:#14271d;background:var(--gold);
+  border-radius:20px;padding:3px 7px;
+}
+.prayer-name{font-size:12px;color:var(--muted)}
+.prayer-time{
+  font-family:Arial,sans-serif;font-size:23px;font-weight:700;
+  color:var(--gold2);margin-top:7px;white-space:nowrap;
+}
+.prayer-note{font-size:10px;color:var(--muted);margin-top:5px}
+.special-grid{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;
+}
+.special-card{
+  padding:16px;border-radius:17px;border:1px solid var(--border);
+  background:linear-gradient(145deg,#183e32,#102c25);
+}
+.special-card .icon{font-size:22px}
+.special-card h3{font-size:12px;color:var(--muted);margin:7px 0}
+.special-card strong{
+  font-family:Arial,sans-serif;font-size:22px;color:var(--gold2)
+}
+.special-card p{font-size:10px;color:var(--muted);margin:5px 0 0}
+.action-grid{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;
+  margin-top:20px;
+}
+.action-btn{
+  border:1px solid var(--border);border-radius:14px;padding:13px 9px;
+  color:var(--gold2);background:linear-gradient(135deg,#174536,#102e26);
+  font-size:12px;transition:.2s;
+}
+.action-btn:active{transform:scale(.98)}
+.status{
+  margin:15px 0;padding:11px 13px;border-radius:12px;
+  font-size:11px;line-height:1.8;color:var(--muted);
+  background:#ffffff08;border:1px solid #ffffff12;
+}
+.status.error{color:#ffc0b6;border-color:#ff9a8e55}
+.status.success{color:#9de5bd;border-color:#55c99544}
+footer{
+  text-align:center;padding:25px 10px 35px;
+  color:var(--muted);font-size:10px;line-height:2;
+}
+footer b{color:var(--gold)}
+.modal{
+  display:none;position:fixed;inset:0;z-index:50;
+  background:#000b;align-items:center;justify-content:center;padding:15px;
+}
+.modal.show{display:flex}
+.modal-box{
+  width:min(100%,540px);max-height:85vh;overflow:auto;
+  background:linear-gradient(145deg,#12382d,#091f1a);
+  border:1px solid var(--border);border-radius:21px;
+  padding:18px;box-shadow:0 20px 70px #0009;
+}
+.modal-head{
+  display:flex;justify-content:space-between;align-items:center;
+  gap:10px;margin-bottom:14px;
+}
+.modal-head h2{font-size:16px;color:var(--gold2);margin:0}
+.close-btn{
+  border:1px solid var(--border);border-radius:10px;
+  color:var(--gold2);background:#ffffff0b;padding:6px 11px;
+}
+.month-table{width:100%;border-collapse:collapse;font-size:11px}
+.month-table th{
+  color:var(--gold2);background:#ffffff0b;position:sticky;top:0;
+}
+.month-table th,.month-table td{
+  padding:11px 7px;text-align:center;border-bottom:1px solid #ffffff12;
+}
+.month-table td{color:#e2e9e2}
+.qibla-wrap{text-align:center;padding:15px 5px}
+.compass{
+  width:190px;height:190px;margin:18px auto;border-radius:50%;
+  border:2px solid #d7b96d77;position:relative;
+  background:radial-gradient(circle,#174a38,#0a241d);
+  display:grid;place-items:center;
+  box-shadow:inset 0 0 25px #0005,0 0 30px #d6b75c12;
+}
+.compass:before{content:"N";position:absolute;top:9px;color:var(--gold2);font-size:13px}
+.compass:after{content:"S";position:absolute;bottom:9px;color:var(--muted);font-size:11px}
+.needle{
+  width:5px;height:70px;border-radius:5px;
+  background:linear-gradient(to top,var(--gold),#fff1bd);
+  transform-origin:bottom center;position:absolute;top:25px;
+  box-shadow:0 0 10px #e6c47788;
+}
+.needle:after{
+  content:"";position:absolute;top:-7px;left:-5px;
+  border-left:7px solid transparent;border-right:7px solid transparent;
+  border-bottom:13px solid #f4dda0;
+}
+.kaaba{font-size:25px;position:absolute;bottom:38px}
+.qibla-degree{font-size:30px;color:var(--gold2);font-family:Arial,sans-serif;font-weight:bold}
+.qibla-note{font-size:11px;color:var(--muted);line-height:2}
+.loading{opacity:.7;pointer-events:none}
+@media(min-width:650px){
+  .prayer-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .special-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .action-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media(max-width:360px){
+  .container{width:calc(100% - 20px)}
+  .prayer-time{font-size:20px}
+  .prayer-card{padding:12px 10px}
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<header>
+  <div class="brand">
+    <div class="brand-icon">☪</div>
+    <div>
+      <h1>GX.Sammim</h1>
+      <small>PRAYER TIME</small>
+    </div>
+  </div>
+  <div class="live-pill">● লাইভ সময়</div>
+</header>
+
+<section class="hero">
+  <div class="hero-label">বর্তমান বাংলাদেশ সময়</div>
+  <div class="clock" id="clock">--:--:--</div>
+  <div class="date-line" id="dateLine">তারিখ লোড হচ্ছে...</div>
+  <div class="hijri-line" id="hijriLine">হিজরি তারিখ লোড হচ্ছে...</div>
+  <div class="city-row">
+    <label for="citySelect">আপনার শহর</label>
+    <select id="citySelect">
+      <option value="Dhaka">ঢাকা</option>
+      <option value="Sylhet">সিলেট</option>
+      <option value="Chittagong">চট্টগ্রাম</option>
+      <option value="Rajshahi">রাজশাহী</option>
+      <option value="Khulna">খুলনা</option>
+    </select>
+  </div>
+</section>
+
+<div class="section-title">
+  <h2>পরবর্তী নামাজ</h2>
+  <small id="todayLabel">আজকের সময়সূচি</small>
+</div>
+
+<section class="countdown-card">
+  <div class="countdown-top">
+    <span id="nextPrayerName">পরবর্তী নামাজ নির্ধারণ হচ্ছে</span>
+    <span id="nextPrayerDate"></span>
+  </div>
+  <div class="countdown" id="countdown">--:--:--</div>
+  <div class="countdown-sub" id="countdownSub">নামাজের সময় বাকি</div>
+</section>
+
+<div class="section-title">
+  <h2>আজকের নামাজের সময়</h2>
+  <small>বাংলাদেশ সময়</small>
+</div>
+<section class="prayer-grid" id="prayerGrid">
+  <div class="prayer-card">সময়সূচি লোড হচ্ছে...</div>
+</section>
+
+<div class="section-title">
+  <h2>সেহরি ও ইফতার</h2>
+  <small>আজকের সময়</small>
+</div>
+<section class="special-grid">
+  <div class="special-card">
+    <div class="icon">🌙</div>
+    <h3>সেহরির শেষ সময়</h3>
+    <strong id="sehriTime">--:--</strong>
+    <p>ফজরের ৩ মিনিট আগে</p>
+  </div>
+  <div class="special-card">
+    <div class="icon">🌅</div>
+    <h3>ইফতারের সময়</h3>
+    <strong id="iftarTime">--:--</strong>
+    <p>মাগরিবের সময় অনুযায়ী</p>
+  </div>
+</section>
+
+<section class="action-grid">
+  <button class="action-btn" id="monthlyBtn">📅 মাসিক সেহরি ও ইফতার</button>
+  <button class="action-btn" id="qiblaBtn">🧭 কিবলার দিক</button>
+  <button class="action-btn" id="refreshBtn">↻ সময় আপডেট</button>
+  <button class="action-btn" id="todayBtn">☀ আজকের সময়</button>
+</section>
+
+<div class="status" id="status">
+  সময়সূচি লোড হচ্ছে। অনুগ্রহ করে অপেক্ষা করুন...
+</div>
+
+<footer>
+  <b>GX.Sammim | Prayer Time</b><br>
+  নামাজের সময় গণনাভিত্তিক। স্থানীয় মসজিদ বা ইসলামিক ফাউন্ডেশনের সময়ের সঙ্গে মিলিয়ে নিন।<br>
+  © 2026 GX.Sammim
+</footer>
+
+</div>
+
+<!-- Monthly modal -->
+<div class="modal" id="monthlyModal">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h2>মাসিক সেহরি ও ইফতারের সময়</h2>
+      <button class="close-btn" data-close="monthlyModal">বন্ধ করুন ✕</button>
+    </div>
+    <div style="font-size:11px;color:var(--muted);margin-bottom:12px" id="monthTitle">মাসিক সময়সূচি</div>
+    <div style="overflow:auto;max-height:60vh">
+      <table class="month-table">
+        <thead>
+          <tr><th>তারিখ</th><th>সেহরি শেষ</th><th>ইফতার</th></tr>
+        </thead>
+        <tbody id="monthTableBody">
+          <tr><td colspan="3">তথ্য লোড হচ্ছে...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- Qibla modal -->
+<div class="modal" id="qiblaModal">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h2>কিবলার দিক</h2>
+      <button class="close-btn" data-close="qiblaModal">বন্ধ করুন ✕</button>
+    </div>
+    <div class="qibla-wrap">
+      <div class="compass">
+        <div class="needle" id="qiblaNeedle"></div>
+        <div class="kaaba">🕋</div>
+      </div>
+      <div class="qibla-degree" id="qiblaDegree">--°</div>
+      <div class="qibla-note" id="qiblaInfo"></div>
+      <div class="qibla-note">
+        এটি উত্তর দিক থেকে কিবলার হিসাব করা কোণ। ফোনের কম্পাস সেন্সর ব্যবহার করা হচ্ছে না।
+        ফোনের কম্পাস দিয়ে দিক নির্ধারণ করতে হলে উত্তর দিক আগে ঠিক করে নিন।
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+"use strict";
+
+/* ---------------- SETTINGS ---------------- */
+
+const API = "https://api.aladhan.com/v1";
+
+/* আগের গণনা পদ্ধতি অপরিবর্তিত */
+const METHOD = 1;       // Karachi
+const SCHOOL = 1;       // Hanafi Asr
+const SEHRI_BUFFER = 3; // ফজরের ৩ মিনিট আগে
+
+const TIME_ZONE = "Asia/Dhaka";
+const BD_OFFSET_MS = 6 * 60 * 60 * 1000;
+
+const CACHE_PREFIX = "gx_prayer_v5_";
+const CACHE_MAX_AGE = 30 * 24 * 60 * 60 * 1000;
+
+const CITY_DATA = {
+  Dhaka: {
+    bn:"ঢাকা", lat:23.8103, lon:90.4125
+  },
+  Sylhet: {
+    bn:"সিলেট", lat:24.8949, lon:91.8687
+  },
+  Chittagong: {
+    bn:"চট্টগ্রাম", lat:22.3569, lon:91.7832
+  },
+  Rajshahi: {
+    bn:"রাজশাহী", lat:24.3745, lon:88.6042
+  },
+  Khulna: {
+    bn:"খুলনা", lat:22.8456, lon:89.5403
+  }
+};
+
+const PRAYERS = [
+  {key:"Fajr", name:"ফজর"},
+  {key:"Dhuhr", name:"জোহর"},
+  {key:"Asr", name:"আসর"},
+  {key:"Maghrib", name:"মাগরিব"},
+  {key:"Isha", name:"ইশা"}
+];
+
+let city = "Dhaka";
+let currentMonthData = [];
+let nextMonthData = [];
+let currentDay = null;
+let currentDayKey = "";
+let requestId = 0;
+let nextPrayerInfo = null;
+let usingCache = false;
+let clockTimer = null;
+let countdownTimer = null;
+
+/* ---------------- DATE HELPERS ---------------- */
+
+function dhakaParts(){
+  const parts = new Intl.DateTimeFormat("en-GB",{
+    timeZone:TIME_ZONE,
+    year:"numeric",month:"2-digit",day:"2-digit",
+    hour:"2-digit",minute:"2-digit",second:"2-digit",
+    hourCycle:"h23"
+  }).formatToParts(new Date());
+
+  const obj = {};
+  parts.forEach(p=>{ if(p.type!=="literal") obj[p.type]=p.value; });
+
+  return {
+    year:Number(obj.year),
+    month:Number(obj.month),
+    day:Number(obj.day),
+    hour:Number(obj.hour),
+    minute:Number(obj.minute),
+    second:Number(obj.second)
+  };
+}
+
+function dateKey(y,m,d){
+  return `${y}-${String(m).padStart(2,"0")}-${String(d).padStart(2,"0")}`;
+}
+
+function currentDateKey(){
+  const p=dhakaParts();
+  return dateKey(p.year,p.month,p.day);
+}
+
+function getMonthYear(y,m){
+  return `${y}-${String(m).padStart(2,"0")}`;
+}
+
+function nextMonth(y,m){
+  return m===12 ? {year:y+1,month:1} : {year:y,month:m+1};
+}
+
+function previousMonth(y,m){
+  return m===1 ? {year:y-1,month:12} : {year:y,month:m-1};
+}
+
+function bengaliNumber(value){
+  return String(value).replace(/[0-9]/g,d=>"০১২৩৪৫৬৭৮৯"[Number(d)]);
+}
+
+function formatBanglaDate(y,m,d){
+  const dt=new Date(Date.UTC(y,m-1,d,6));
+  return new Intl.DateTimeFormat("bn-BD",{
+    timeZone:TIME_ZONE,
+    weekday:"long",day:"numeric",month:"long",year:"numeric"
+  }).format(dt);
+}
+
+function formatHijri(hijri){
+  if(!hijri) return "হিজরি তারিখ পাওয়া যায়নি";
+  const day=hijri.day || "";
+  const month=hijri.month?.en || hijri.month?.ar || "";
+  const year=hijri.year || "";
+  return `${bengaliNumber(day)} ${month} ${bengaliNumber(year)} হিজরি`;
+}
+
+/* ---------------- TIME HELPERS ---------------- */
+
+function parseTime(value){
+  if(typeof value!=="string") return null;
+
+  const match=value.match(/(\d{1,2}):(\d{2})/);
+  if(!match) return null;
+
+  const hour=Number(match[1]);
+  const minute=Number(match[2]);
+
+  if(hour<0 || hour>23 || minute<0 || minute>59) return null;
+
+  return {hour,minute};
+}
+
+function timeToMinutes(value){
+  const t=parseTime(value);
+  return t ? t.hour*60+t.minute : null;
+}
+
+function minutesToTime(total){
+  total=(total+1440)%1440;
+  const h=Math.floor(total/60);
+  const m=total%60;
+  return `${String(h).padStart(2,"0")}:${String(m).padStart(2,"0")}`;
+}
+
+function formatTime(value){
+  const t=parseTime(value);
+  if(!t) return "--:--";
+
+  let hour=t.hour;
+  const suffix=hour>=12 ? "PM" : "AM";
+  hour=hour%12 || 12;
+
+  return `${bengaliNumber(String(hour).padStart(2,"0"))}:${bengaliNumber(String(t.minute).padStart(2,"0"))} ${suffix}`;
+}
+
+function timeToEpoch(y,m,d,time){
+  const t=parseTime(time);
+  if(!t) return null;
+
+  return Date.UTC(y,m-1,d,t.hour,t.minute)-BD_OFFSET_MS;
+}
+
+function getPrayerTime(day,key){
+  if(!day || !day.timings) return null;
+  return day.timings[key] || null;
+}
+
+function getSehri(day){
+  const fajr=getPrayerTime(day,"Fajr");
+  const minutes=timeToMinutes(fajr);
+  if(minutes===null) return null;
+  return minutesToTime(minutes-SEHRI_BUFFER);
+}
+
+function getIftar(day){
+  return getPrayerTime(day,"Maghrib");
+}
+
+/* ---------------- API VALIDATION ---------------- */
+
+function validateApiDay(item){
+  if(!item || !item.date || !item.date.gregorian || !item.timings) return false;
+
+  const required=["Fajr","Dhuhr","Asr","Maghrib","Isha"];
+  for(const key of required){
+    if(!parseTime(item.timings[key])) return false;
+  }
+
+  const g=item.date.gregorian;
+  if(!g.day || !g.month || !g.year) return false;
+
+  return true;
+}
+
+function normalizeDay(item){
+  if(!validateApiDay(item)) return null;
+
+  const g=item.date.gregorian;
+  return {
+    year:Number(g.year),
+    month:Number(g.month.number),
+    day:Number(g.day),
+    timings:item.timings,
+    hijri:item.date.hijri || null,
+    rawDate:g.date || ""
+  };
+}
+
+function validateMonth(data,y,m){
+  if(!Array.isArray(data) || data.length===0) return false;
+
+  const normalized=data.map(normalizeDay).filter(Boolean);
+  if(normalized.length===0) return false;
+
+  return normalized.every(d=>d.year===y && d.month===m);
+}
+
+/* ---------------- CACHE ---------------- */
+
+function cacheKey(selectedCity,y,m){
+  return `${CACHE_PREFIX}${selectedCity}_${y}_${m}_method${METHOD}_school${SCHOOL}_buffer${SEHRI_BUFFER}`;
+}
+
+function readCache(selectedCity,y,m){
+  try{
+    const raw=localStorage.getItem(cacheKey(selectedCity,y,m));
+    if(!raw) return null;
+
+    const saved=JSON.parse(raw);
+    if(!saved || !Array.isArray(saved.data)) return null;
+    if(!validateMonth(saved.data,y,m)) return null;
+
+    return {
+      data:saved.data,
+      savedAt:Number(saved.savedAt)||0
+    };
+  }catch(e){
+    return null;
+  }
+}
+
+function writeCache(selectedCity,y,m,data){
+  try{
+    localStorage.setItem(cacheKey(selectedCity,y,m),JSON.stringify({
+      savedAt:Date.now(),
+      data
+    }));
+  }catch(e){
+    // Storage পূর্ণ বা বন্ধ থাকলে অ্যাপ চালু থাকবে।
+  }
+}
+
+/* ---------------- NETWORK ---------------- */
+
+async function fetchWithTimeout(url,timeout=12000){
+  const controller=new AbortController();
+  const timer=setTimeout(()=>controller.abort(),timeout);
+
+  try{
+    const response=await fetch(url,{
+      method:"GET",
+      signal:controller.signal,
+      cache:"no-store"
+    });
+
+    if(!response.ok) throw new Error("HTTP "+response.status);
+
+    const json=await response.json();
+
+    if(!json || json.code!==200 || !json.data){
+      throw new Error("API data invalid");
+    }
+
+    return json.data;
+  }finally{
+    clearTimeout(timer);
+  }
+}
+
+async function requestMonth(selectedCity,y,m){
+  const cityInfo=CITY_DATA[selectedCity];
+  if(!cityInfo) throw new Error("শহরের তথ্য পাওয়া যায়নি");
+
+  const firstUrl =
+    `${API}/calendarByCity?city=${encodeURIComponent(selectedCity)}`+
+    `&country=Bangladesh&method=${METHOD}&school=${SCHOOL}`+
+    `&month=${m}&year=${y}`;
+
+  try{
+    const result=await fetchWithTimeout(firstUrl);
+    if(validateMonth(result,y,m)) return result;
+    throw new Error("City API data invalid");
+  }catch(firstError){
+    const secondUrl =
+      `${API}/calendar/${y}/${m}`+
+      `?latitude=${cityInfo.lat}&longitude=${cityInfo.lon}`+
+      `&method=${METHOD}&school=${SCHOOL}`;
+
+    const result=await fetchWithTimeout(secondUrl);
+
+    if(!validateMonth(result,y,m)){
+      throw new 
